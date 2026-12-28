@@ -11,7 +11,7 @@ return [
     | should be logged. This is commonly used for tracking model history.
     |
     */
-    'crud_enabled'    => env('MEANIFY_LARAVEL_ACTIVITY_LOG_CRUD_ENABLED', true),
+    'crud_enabled'    => env('DBMV_LARAVEL_ACTIVITY_LOG_CRUD_ENABLED', true),
 
     /*
     |--------------------------------------------------------------------------
@@ -22,7 +22,7 @@ return [
     | jobs, or system-level operations will be ignored by default.
     |
     */
-    'request_enabled' => env('MEANIFY_LARAVEL_ACTIVITY_LOG_REQUEST_ENABLED', true),
+    'request_enabled' => env('DBMV_LARAVEL_ACTIVITY_LOG_REQUEST_ENABLED', true),
 
 
 

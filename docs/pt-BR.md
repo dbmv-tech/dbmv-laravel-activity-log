@@ -1,10 +1,3 @@
-<p align="center">
-  <a href="https://www.meanify.co?from=github&lib=laravel-payment-hub">
-    <img src="https://meanify.co/assets/core/img/logo/png/meanify_color_dark_horizontal_02.png" width="200" alt="Meanify Logo" />
-  </a>
-</p>
-
-
 # Laravel Activity Log
 
 Este pacote oferece uma solução robusta para registrar logs de atividades (CRUD) e requisições HTTP em aplicações Laravel. Ideal para auditoria, rastreamento de mudanças e análise de histórico.
@@ -32,7 +25,7 @@ Este pacote oferece uma solução robusta para registrar logs de atividades (CRU
 2. Instale o pacote:
 
 ```bash
-composer require meanify-co/laravel-activity-log:@dev
+composer require dbmv-tech/dbmv-laravel-activity-log:@dev
 ```
 
 ---
@@ -42,7 +35,7 @@ composer require meanify-co/laravel-activity-log:@dev
 1. Publique o config:
 
 ```bash
-php artisan vendor:publish --tag=config --provider="Meanify\LaravelActivityLog\ActivityLogServiceProvider"
+php artisan vendor:publish --tag=config --provider="DBMV\LaravelActivityLog\ActivityLogServiceProvider"
 ```
 
 2. Execute as migrations:
@@ -56,7 +49,7 @@ php artisan migrate
 ```php
 protected $middlewareGroups = [
     'web' => [
-        \Meanify\LaravelActivityLog\Middleware\MeanifyLaravelActivityLogRequestInterceptor::class,
+        \DBMV\LaravelActivityLog\Middleware\DbmvLaravelActivityLogRequestInterceptor::class,
     ],
 ];
 ```
@@ -70,7 +63,7 @@ No seu `AbstractModel`:
 ```php
 protected static function booted(): void
 {
-    static::observe(\Meanify\LaravelActivityLog\Observers\CrudObserver::class);
+    static::observe(\DBMV\LaravelActivityLog\Observers\CrudObserver::class);
 }
 ```
 
@@ -87,18 +80,18 @@ class User extends AbstractModel
 Você pode adicionar nas models:
 
 ```php
-public static bool   $meanify_log_enabled = true;
-public static array  $meanify_log_ignore_changes = ['updated_at'];
-public static array  $meanify_log_ignore_actions = ['restored'];
-public static bool   $meanify_log_ignore_system = true;
-public static array  $meanify_log_ignore_system_except = ['status'];
+public static bool   $dbmv_log_enabled = true;
+public static array  $dbmv_log_ignore_changes = ['updated_at'];
+public static array  $dbmv_log_ignore_actions = ['restored'];
+public static bool   $dbmv_log_ignore_system = true;
+public static array  $dbmv_log_ignore_system_except = ['status'];
 
-public static function meanifyLogIgnoreSystemCondition(array $changes): bool
+public static function dbmvLogIgnoreSystemCondition(array $changes): bool
 {
     return isset($changes['status']) && $changes['status'] === 'confirmed';
 }
 
-public static function meanifyLogHeaders(): array
+public static function dbmvLogHeaders(): array
 {
     return [
         'user_id' => auth()->id(),
@@ -114,10 +107,10 @@ public static function meanifyLogHeaders(): array
 ## 🧩 Comandos Artisan
 
 ```bash
-php artisan meanify:activity-log:list
-php artisan meanify:activity-log:prune
-php artisan meanify:activity-log:test
-php artisan meanify:activity-log:stats
+php artisan dbmv:activity-log:list
+php artisan dbmv:activity-log:prune
+php artisan dbmv:activity-log:test
+php artisan dbmv:activity-log:stats
 ```
 
 ---
@@ -127,10 +120,10 @@ php artisan meanify:activity-log:stats
 Após publicação, remova o `repositories` do composer.json e rode:
 
 ```bash
-composer remove meanify-co/laravel-activity-log
-composer require meanify-co/laravel-activity-log
+composer remove dbmv-tech/dbmv-laravel-activity-log
+composer require dbmv-tech/dbmv-laravel-activity-log
 ```
 
 ---
 
-Feito com ❤️ pela Meanify.
+Feito com ❤️ pela DBMV.

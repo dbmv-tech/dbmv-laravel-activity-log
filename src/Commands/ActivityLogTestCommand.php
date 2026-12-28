@@ -1,15 +1,15 @@
 <?php
 
-namespace Meanify\LaravelActivityLog\Commands;
+namespace DBMV\LaravelActivityLog\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Date;
-use Meanify\LaravelActivityLog\Models\ActivityLog;
+use DBMV\LaravelActivityLog\Models\ActivityLog;
 
 class ActivityLogTestCommand extends Command
 {
-    protected $signature = 'meanify:activity-log:test
+    protected $signature = 'dbmv:activity-log:test
                             {--model=User : Model class name}
                             {--id=1 : Model ID to simulate}
                             {--action=updated : Action type (created|updated|deleted|restored|force_deleted)}';

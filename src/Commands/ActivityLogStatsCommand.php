@@ -1,14 +1,14 @@
 <?php
 
-namespace Meanify\LaravelActivityLog\Commands;
+namespace DBMV\LaravelActivityLog\Commands;
 
 use Illuminate\Console\Command;
-use Meanify\LaravelActivityLog\Models\ActivityLog;
-use Meanify\LaravelActivityLog\Models\RequestLog;
+use DBMV\LaravelActivityLog\Models\ActivityLog;
+use DBMV\LaravelActivityLog\Models\RequestLog;
 
 class ActivityLogStatsCommand extends Command
 {
-    protected $signature = 'meanify:activity-log:stats';
+    protected $signature = 'dbmv:activity-log:stats';
 
     protected $description = 'Show statistics about activity and request logs';
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace Meanify\LaravelActivityLog\Observers;
+namespace DBMV\LaravelActivityLog\Observers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
-use Meanify\LaravelActivityLog\Models\ActivityLog;
-use Meanify\LaravelActivityLog\Models\RequestLog;
+use DBMV\LaravelActivityLog\Models\ActivityLog;
+use DBMV\LaravelActivityLog\Models\RequestLog;
 
 class CrudObserver
 {
@@ -100,18 +100,18 @@ class CrudObserver
         $class = get_class($model);
 
         // Model-level flag
-        if (property_exists($model, 'MEANIFY_LOG_ENABLED') && $model::$MEANIFY_LOG_ENABLED === false) {
+        if (property_exists($model, 'DBMV_LOG_ENABLED') && $model::$DBMV_LOG_ENABLED === false) {
             return true;
         }
         
         // Ignore specific actions
-        if (property_exists($model, 'MEANIFY_LOG_IGNORE_ACTIONS') && in_array($action, $model::$MEANIFY_LOG_IGNORE_ACTIONS ?? [])) {
+        if (property_exists($model, 'DBMV_LOG_IGNORE_ACTIONS') && in_array($action, $model::$DBMV_LOG_IGNORE_ACTIONS ?? [])) {
             return true;
         }
 
         // Ignore changes (columns or closure)
         if (!empty($changes)) {
-            $ignore = $model::$MEANIFY_LOG_IGNORE_CHANGES ?? config("meanify-laravel-activity-log.ignore_changes.{$class}");
+            $ignore = $model::$DBMV_LOG_IGNORE_CHANGES ?? config("dbmv-laravel-activity-log.ignore_changes.{$class}");
             if (is_array($ignore) && !array_diff(array_keys($changes), $ignore)) {
                 return true;
             }
@@ -121,11 +121,11 @@ class CrudObserver
         }
 
         // Ignore if from system (CLI or background)
-        $ignore_system = $model::$MEANIFY_LOG_IGNORE_SYSTEM ?? config('meanify-laravel-activity-log.ignore_system_changes.enabled', false);
+        $ignore_system = $model::$DBMV_LOG_IGNORE_SYSTEM ?? config('dbmv-laravel-activity-log.ignore_system_changes.enabled', false);
 
         if ($ignore_system && App::runningInConsole()) {
             // Check exceptions
-            $except = $model::$MEANIFY_LOG_IGNORE_SYSTEM_EXCEPT ?? config('meanify-laravel-activity-log.ignore_system_changes.except')[$class] ?? null;
+            $except = $model::$DBMV_LOG_IGNORE_SYSTEM_EXCEPT ?? config('dbmv-laravel-activity-log.ignore_system_changes.except')[$class] ?? null;
 
             if (is_array($except) && !array_diff(array_keys($changes), $except)) {
                 return false; // explicitly allow
@@ -134,8 +134,8 @@ class CrudObserver
                 return false; // explicitly allow
             }
 
-            if (method_exists($model, 'meanifyLogIgnoreSystemCondition')) {
-                return !$model::meanifyLogIgnoreSystemCondition($changes);
+            if (method_exists($model, 'dbmvLogIgnoreSystemCondition')) {
+                return !$model::dbmvLogIgnoreSystemCondition($changes);
             }
 
             return true;
@@ -158,8 +158,8 @@ class CrudObserver
         $shortName = class_basename($class);
 
         if (
-            in_array($class, config('meanify-laravel-activity-log.ignored_models', [])) ||
-            in_array($shortName, config('meanify-laravel-activity-log.ignored_models', [])) ||
+            in_array($class, config('dbmv-laravel-activity-log.ignored_models', [])) ||
+            in_array($shortName, config('dbmv-laravel-activity-log.ignored_models', [])) ||
             in_array($class, [
                 ActivityLog::class,
                 RequestLog::class,

@@ -1,10 +1,9 @@
 {
-    "name": "meanify-co/laravel-activity-log",
+    "name": "dbmv-tech/dbmv-laravel-activity-log",
     "description": "A PHP library to generate logs from requests and model updates in Laravel",
     "authors": [
         {
-            "name": "Daniel Barcelos",
-            "email": "daniel@meanify.co"
+            "name": "Daniel Barcelos"
         }
     ],
     "keywords": [
@@ -28,14 +27,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Meanify\\LaravelActivityLog\\": "src/",
-            "Meanify\\LaravelActivityLog\\Tests\\": "tests/"
+            "DBMV\\LaravelActivityLog\\": "src/",
+            "DBMV\\LaravelActivityLog\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Meanify\\LaravelActivityLog\\Providers\\MeanifyLaravelActivityLogServiceProvider"
+                "DBMV\\LaravelActivityLog\\Providers\\DbmvLaravelActivityLogServiceProvider"
             ]
         }
     },

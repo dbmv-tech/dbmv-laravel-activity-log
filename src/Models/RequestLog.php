@@ -1,6 +1,6 @@
 <?php
 
-namespace Meanify\LaravelActivityLog\Models;
+namespace DBMV\LaravelActivityLog\Models;
 
 use Illuminate\Database\Eloquent\Model;
 

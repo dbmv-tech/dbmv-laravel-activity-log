@@ -1,14 +1,14 @@
 <?php
 
-namespace Meanify\LaravelActivityLog\Commands;
+namespace DBMV\LaravelActivityLog\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
-use Meanify\ActivityLog\Models\ActivityLog;
+use DBMV\ActivityLog\Models\ActivityLog;
 
 class ActivityLogListCommand extends Command
 {
-    protected $signature = 'meanify:activity-log:list
+    protected $signature = 'dbmv:activity-log:list
                             {--model= : Filter by model class (e.g., User)}
                             {--action= : created|updated|deleted|restored|force_deleted}
                             {--user= : Filter by user_id}

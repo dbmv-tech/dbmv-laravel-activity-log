@@ -1,15 +1,15 @@
 <?php
 
-namespace Meanify\LaravelActivityLog\Commands;
+namespace DBMV\LaravelActivityLog\Commands;
 
 use Illuminate\Console\Command;
-use Meanify\LaravelActivityLog\Models\ActivityLog;
-use Meanify\LaravelActivityLog\Models\RequestLog;
+use DBMV\LaravelActivityLog\Models\ActivityLog;
+use DBMV\LaravelActivityLog\Models\RequestLog;
 use Illuminate\Support\Carbon;
 
 class ActivityLogPruneCommand extends Command
 {
-    protected $signature = 'meanify:activity-log:prune {--days=30 : Delete logs older than X days} {--force : Skip confirmation}';
+    protected $signature = 'dbmv:activity-log:prune {--days=30 : Delete logs older than X days} {--force : Skip confirmation}';
 
     protected $description = 'Delete old activity and request logs';
 
