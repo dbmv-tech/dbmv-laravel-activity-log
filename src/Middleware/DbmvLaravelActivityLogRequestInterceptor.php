@@ -16,19 +16,19 @@ class DbmvLaravelActivityLogRequestInterceptor
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->headers->has('x-mfy-request-uuid'))
+        if (!$request->headers->has(config('dbmv.header_prefix', 'x-dbmv-') . 'request-uuid'))
         {
-            $request->headers->set('x-mfy-request-uuid', (string) Str::uuid());
+            $request->headers->set(config('dbmv.header_prefix', 'x-dbmv-') . 'request-uuid', (string) Str::uuid());
         }
 
-        if (!$request->headers->has('x-mfy-request-started-at'))
+        if (!$request->headers->has(config('dbmv.header_prefix', 'x-dbmv-') . 'request-started-at'))
         {
-            $request->headers->set('x-mfy-request-started-at', now()->toIso8601String());
+            $request->headers->set(config('dbmv.header_prefix', 'x-dbmv-') . 'request-started-at', now()->toIso8601String());
         }
 
-        if (!$request->headers->has('x-mfy-request-ip'))
+        if (!$request->headers->has(config('dbmv.header_prefix', 'x-dbmv-') . 'request-ip'))
         {
-            $request->headers->set('x-mfy-request-ip', request()->getClientIp());
+            $request->headers->set(config('dbmv.header_prefix', 'x-dbmv-') . 'request-ip', request()->getClientIp());
         }
 
         $response = $next($request);
@@ -45,7 +45,7 @@ class DbmvLaravelActivityLogRequestInterceptor
                 'ip_address'     => $request->dbmv()->headers()->get('request-ip'),
                 'payload'        => $request->except(config('dbmv-laravel-activity-log.hidden_payload_fields', [])),
                 'response'       => method_exists($response, 'getContent') ? json_decode($response->getContent(), true) : null,
-                'started_at'     => $request->attributes->get('x-mfy-request-started-at'),
+                'started_at'     => $request->attributes->get(config('dbmv.header_prefix', 'x-dbmv-') . 'request-started-at'),
                 'finished_at'    => now(),
             ]);
         }

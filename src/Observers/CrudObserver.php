@@ -175,10 +175,10 @@ class CrudObserver
             'original' => $original,
             'changes' => $changes,
             'final' => $final,
-            'user_id' => request()->header('x-mfy-user-id'),
-            'account_id' => request()->header('x-mfy-account-id'),
-            'request_uuid' => request()->header('x-mfy-request-uuid'),
-            'ip_address' => request()->header('x-mfy-request-ip'),
+            'user_id' => request()->header(config('dbmv.header_prefix', 'x-dbmv-') . 'user-id'),
+            'account_id' => request()->header(config('dbmv.header_prefix', 'x-dbmv-') . 'account-id'),
+            'request_uuid' => request()->header(config('dbmv.header_prefix', 'x-dbmv-') . 'request-uuid'),
+            'ip_address' => request()->header(config('dbmv.header_prefix', 'x-dbmv-') . 'request-ip'),
         ]);
     }
 }
